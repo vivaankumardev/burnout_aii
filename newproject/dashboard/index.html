@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BurnoutIQ — Understand Your Study Habits. Prevent Academic Burnout.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .landing-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .landing-nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+    .landing-nav-links a:hover,
+    .landing-nav-links a.active {
+      color: var(--primary);
+    }
+    .hero-section {
+      min-height: calc(100vh - 64px);
+      margin-top: 64px;
+      display: flex;
+      align-items: center;
+      padding: 64px 32px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(79, 70, 229, 0.12), transparent 45%),
+        radial-gradient(circle at 85% 70%, rgba(139, 92, 246, 0.12), transparent 45%),
+        var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(79, 70, 229, 0.1);
+      color: var(--primary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border: 1px solid rgba(79, 70, 229, 0.2);
+    }
+    .hero-title {
+      font-size: clamp(2.25rem, 4.2vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+    .hero-title .gradient-text {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+    .hero-cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .hero-trust {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .hero-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-illustration-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: floatCard 6s ease-in-out infinite;
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .section-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 32px;
+    }
+    .section-heading {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+    .section-heading h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .section-heading p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-light);
+    }
+    .feature-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+    }
+    .steps-band {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .step-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+    }
+    .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .stat-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .stat-tile .num {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.03em;
+    }
+    .cta-banner {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 24px;
+      padding: 56px 32px;
+      text-align: center;
+      color: white;
+      box-shadow: var(--shadow-lg);
+    }
+    .cta-banner h2 { color: white; font-size: 2rem; margin-bottom: 12px; }
+    .cta-banner p { color: rgba(255,255,255,0.88); max-width: 540px; margin: 0 auto 28px; }
+    .landing-footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+    @media (max-width: 1024px) {
+      .hero-container { grid-template-columns: 1fr; text-align: center; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-cta-row, .hero-trust { justify-content: center; }
+      .features-grid, .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .landing-nav-links { display: none; }
+      .features-grid, .steps-grid, .stats-grid { grid-template-columns: 1fr; }
+      .hero-section { padding: 40px 20px; }
+      .section-wrap { padding: 56px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Clean Top Navigation Bar -->
+  <nav class="topnav" aria-label="Primary Navigation">
+    <div class="topnav-left">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <span class="logo-text">BurnoutIQ</span>
+      </a>
+    </div>
+    <div class="landing-nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="#about">About</a>
+      <a href="profile.html">Profile</a>
+    </div>
+    <div class="topnav-right">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+        <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="assessment.html" class="btn btn-primary btn-sm">Start Assessment</a>
+      <a href="profile.html" class="nav-profile" aria-label="Student Profile">
+        <div class="avatar">S</div>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div>
+        <div class="hero-badge">
+          <span>✨</span> AI-Powered Student Wellness &amp; Study Intelligence
+        </div>
+        <h1 class="hero-title">
+          Understand Your Study Habits. <span class="gradient-text">Prevent Academic Burnout.</span>
+        </h1>
+        <p class="hero-desc">
+          BurnoutIQ analyzes your daily study hours, sleep recovery, assignment load, and stress patterns against validated student baselines — flagging early burnout signals weeks before exams.
+        </p>
+        <div class="hero-cta-row">
+          <a href="assessment.html" class="btn btn-primary btn-lg">
+            Analyze My Study Habits
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="dashboard.html" class="btn btn-outline btn-lg">Explore Dashboard</a>
+        </div>
+        <div class="hero-trust">
+          <span>✅ Evidence-based MBI-SS factors</span>
+          <span>🔒 100% private &amp; local</span>
+          <span>🎓 2,000+ student baseline profiles</span>
+        </div>
+      </div>
+
+      <!-- Illustration Graphic -->
+      <div class="hero-illustration-card">
+        <svg viewBox="0 0 420 340" width="100%" aria-label="Student wellness and analytics preview">
+          <defs>
+            <linearGradient id="heroGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4F46E5"/>
+              <stop offset="100%" stop-color="#8B5CF6"/>
+            </linearGradient>
+            <linearGradient id="heroGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#10B981"/>
+              <stop offset="100%" stop-color="#34D399"/>
+            </linearGradient>
+          </defs>
+          <!-- Background grid -->
+          <rect x="16" y="16" width="388" height="308" rx="18" fill="none" stroke="currentColor" stroke-opacity="0.08"/>
+          <!-- Header pills -->
+          <rect x="34" y="34" width="140" height="24" rx="12" fill="#4F46E5" fill-opacity="0.14"/>
+          <text x="50" y="50" font-size="11" font-weight="700" fill="#4F46E5">AI Burnout Monitor</text>
+          <circle cx="372" cy="46" r="6" fill="#10B981"/>
+          <!-- Risk Ring -->
+          <circle cx="120" cy="145" r="54" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="12"/>
+          <circle cx="120" cy="145" r="54" fill="none" stroke="url(#heroGrad2)" stroke-width="12" stroke-linecap="round" stroke-dasharray="339" stroke-dashoffset="90" transform="rotate(-90 120 145)"/>
+          <text x="120" y="142" text-anchor="middle" font-size="26" font-weight="800" fill="currentColor">28.4</text>
+          <text x="120" y="162" text-anchor="middle" font-size="10" font-weight="600" fill="#10B981">LOW RISK</text>
+          <!-- Factor Bars -->
+          <text x="210" y="104" font-size="11" font-weight="600" fill="currentColor" opacity="0.75">Sleep Recovery</text>
+          <rect x="210" y="112" width="170" height="8" rx="4" fill="currentColor" fill-opacity="0.08"/>
+          <rect x="210" y="112" width="142" height="8" rx="4" fill="#10B981"/>
+
+          <text x="210" y="144" font-size="11" font-weight="600" fill="currentColor" opacity="0.75">Study Consistency</text>
+          <rect x="210" y="152" width="170" height="8" rx="4" fill="currentColor" fill-opacity="0.08"/>
+          <rect x="210" y="152" width="128" height="8" rx="4" fill="url(#heroGrad1)"/>
+
+          <text x="210" y="184" font-size="11" font-weight="600" fill="currentColor" opacity="0.75">Stress Resilience</text>
+          <rect x="210" y="192" width="170" height="8" rx="4" fill="currentColor" fill-opacity="0.08"/>
+          <rect x="210" y="192" width="150" height="8" rx="4" fill="#8B5CF6"/>
+
+          <!-- Bottom trend sparkline -->
+          <rect x="34" y="232" width="352" height="72" rx="12" fill="#4F46E5" fill-opacity="0.06"/>
+          <polyline points="52,282 104,274 156,286 208,264 260,256 312,248 364,244" fill="none" stroke="url(#heroGrad1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="364" cy="244" r="5" fill="#4F46E5"/>
+          <text x="52" y="252" font-size="10" font-weight="600" fill="currentColor" opacity="0.65">34-Day Early Warning Advantage • ROC-AUC 0.977</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section-wrap" id="features">
+    <div class="section-heading">
+      <h2>Everything You Need for Sustainable Academic Performance</h2>
+      <p>Built like a modern productivity suite and mental wellness companion, powered by machine learning.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon-box" style="background: rgba(79,70,229,0.12); color: var(--primary);">🎯</div>
+        <h3 style="margin-bottom: 8px;">Burnout Risk Analysis</h3>
+        <p class="text-sm text-secondary">Multi-dimensional assessment across workload, sleep, and emotional exhaustion to catch early warning signs.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box" style="background: rgba(16,185,129,0.12); color: var(--success);">📊</div>
+        <h3 style="margin-bottom: 8px;">Study Pattern Tracking</h3>
+        <p class="text-sm text-secondary">Visualize study hours, sleep duration, stress trends, and consistency over 7, 30, or 90 days.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box" style="background: rgba(139,92,246,0.12); color: var(--secondary);">🤖</div>
+        <h3 style="margin-bottom: 8px;">AI-Powered Insights</h3>
+        <p class="text-sm text-secondary">Trained on 2,000+ student records with 0.977 ROC-AUC to explain exactly which habits drive your risk.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box" style="background: rgba(245,158,11,0.12); color: var(--warning);">💡</div>
+        <h3 style="margin-bottom: 8px;">Personalized Recommendations</h3>
+        <p class="text-sm text-secondary">Actionable, prioritized wellness and study strategies you can track and simulate in real time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="steps-band" id="about">
+    <div class="section-wrap">
+      <div class="section-heading">
+        <h2>How BurnoutIQ Works</h2>
+        <p>Three simple steps from daily habits to actionable clarity.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <h3 style="margin-bottom: 8px;">Complete the Assessment</h3>
+          <p class="text-sm text-secondary">Walk through a calm, 5-step guided check-in covering workload, sleep, stress, and support.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <h3 style="margin-bottom: 8px;">Get Your Analysis</h3>
+          <p class="text-sm text-secondary">Our ML scoring engine compares your profile against healthy student baselines and computes your risk tier.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <h3 style="margin-bottom: 8px;">Follow Your Plan</h3>
+          <p class="text-sm text-secondary">Test "What-If" habit changes, explore analytics, and check off tailored wellness recommendations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="section-wrap">
+    <div class="section-heading">
+      <h2>Grounded in Real Psychometric Modeling</h2>
+      <p>Designed around Maslach Burnout Inventory - Student Survey (MBI-SS) dimensions.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-tile">
+        <div class="num" data-count="2000">2,000+</div>
+        <div class="text-sm text-muted mt-4">Student Profiles Modeled</div>
+      </div>
+      <div class="stat-tile">
+        <div class="num">91.4%</div>
+        <div class="text-sm text-muted mt-4">Early Detection Recall</div>
+      </div>
+      <div class="stat-tile">
+        <div class="num">34 Days</div>
+        <div class="text-sm text-muted mt-4">Average Warning Lead Time</div>
+      </div>
+      <div class="stat-tile">
+        <div class="num">0.977</div>
+        <div class="text-sm text-muted mt-4">ML Classifier ROC-AUC</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="section-wrap" style="padding-top: 0;">
+    <div class="cta-banner">
+      <h2>Ready to Understand Your Study Health?</h2>
+      <p>Take the 2-minute guided burnout screening and receive personalized study and wellness insights.</p>
+      <a href="assessment.html" class="btn btn-lg" style="background: white; color: var(--primary);">
+        Start Free Assessment
+      </a>
+      <div style="margin-top: 18px; font-size: 0.8125rem; opacity: 0.85;">
+        ⚕️ Educational wellness screening tool — not a medical diagnosis.
+      </div>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <div class="flex items-center gap-12">
+      <strong>BurnoutIQ</strong>
+      <span>• Student Burnout &amp; Study Factor Analyzer</span>
+    </div>
+    <div class="flex gap-20">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="assessment.html">Assessment</a>
+      <a href="analytics.html">Analytics</a>
+      <a href="recommendations.html">Recommendations</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+    "features": [
+        "study_hours_per_day",
+        "attendance_percentage",
+        "current_gpa",
+        "upcoming_exam_count",
+        "assignment_backlog",
+        "sleep_hours_per_night",
+        "screen_time_hours",
+        "physical_activity_hrs_per_week",
+        "perceived_academic_pressure",
+        "parental_expectation_level",
+        "financial_stress_level",
+        "social_support_score"
+    ],
+    "best_binary_model": "Logistic Regression",
+    "best_regressor_model": "Ridge Regression"
+}

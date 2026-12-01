@@ -1,0 +1,64 @@
+{
+    "dataset_shape": [
+        2000,
+        19
+    ],
+    "correlations_with_burnout": {
+        "perceived_academic_pressure": 0.3645103066116769,
+        "assignment_backlog": 0.22200908654151585,
+        "financial_stress_level": 0.21197067138475603,
+        "upcoming_exam_count": 0.19023425494010182,
+        "screen_time_hours": 0.1713530641279536,
+        "parental_expectation_level": 0.1540202556707238,
+        "study_hours_per_day": 0.05497515476709393,
+        "current_gpa": -0.15732841447553675,
+        "attendance_percentage": -0.20139856911927323,
+        "physical_activity_hrs_per_week": -0.25436853439392626,
+        "social_support_score": -0.4529965760852055,
+        "sleep_hours_per_night": -0.5489898082982437
+    },
+    "cohort_means": {
+        "0": {
+            "study_hours_per_day": 4.791279069767442,
+            "attendance_percentage": 86.14011627906977,
+            "current_gpa": 8.153633720930232,
+            "upcoming_exam_count": 2.26453488372093,
+            "assignment_backlog": 1.7703488372093024,
+            "sleep_hours_per_night": 7.629360465116279,
+            "screen_time_hours": 4.0145348837209305,
+            "physical_activity_hrs_per_week": 4.256686046511628,
+            "perceived_academic_pressure": 4.710174418604651,
+            "parental_expectation_level": 4.9468023255813955,
+            "financial_stress_level": 3.9924418604651164,
+            "social_support_score": 7.476453488372093
+        },
+        "1": {
+            "study_hours_per_day": 4.739173680183627,
+            "attendance_percentage": 83.40994644223413,
+            "current_gpa": 7.973045141545525,
+            "upcoming_exam_count": 2.7505738332058147,
+            "assignment_backlog": 2.1729150726855395,
+            "sleep_hours_per_night": 6.644146901300688,
+            "screen_time_hours": 4.541392501912777,
+            "physical_activity_hrs_per_week": 3.3802601377199695,
+            "perceived_academic_pressure": 5.938485080336649,
+            "parental_expectation_level": 5.59319051262433,
+            "financial_stress_level": 4.595868400918134,
+            "social_support_score": 6.201530221882173
+        },
+        "2": {
+            "study_hours_per_day": 5.011747851002865,
+            "attendance_percentage": 79.93409742120343,
+            "current_gpa": 7.7912607449856734,
+            "upcoming_exam_count": 3.315186246418338,
+            "assignment_backlog": 2.7249283667621778,
+            "sleep_hours_per_night": 5.256446991404012,
+            "screen_time_hours": 4.960458452722063,
+            "physical_activity_hrs_per_week": 2.7487106017191976,
+            "perceived_academic_pressure": 6.938681948424069,
+            "parental_expectation_level": 5.98051575931232,
+            "financial_stress_level": 5.378223495702006,
+            "social_support_score": 4.9587392550143266
+        }
+    }
+}

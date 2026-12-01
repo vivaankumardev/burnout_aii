@@ -1,0 +1,134 @@
+{
+    "baseline_heuristic": {
+        "model_name": "Baseline (Fixed Threshold Rules)",
+        "accuracy": 0.708,
+        "precision": 0.3392612859097127,
+        "recall": 0.7106017191977078,
+        "f1_score": 0.45925925925925926,
+        "roc_auc": 0.7288480195210336,
+        "confusion_matrix": [
+            [
+                1168,
+                483
+            ],
+            [
+                101,
+                248
+            ]
+        ],
+        "avg_lead_time_days": 12.0,
+        "detection_rate_pct": 71.06,
+        "false_alarm_rate_pct": 29.25
+    },
+    "binary_early_warning_detectors": {
+        "Logistic Regression": {
+            "cv_f1_mean": 0.8176266563809408,
+            "cv_f1_std": 0.03460173689838727,
+            "cv_recall_mean": 0.9425324675324674,
+            "cv_auc_mean": 0.9811633892836724,
+            "test_accuracy": 0.9375,
+            "test_precision": 0.7710843373493976,
+            "test_recall": 0.9142857142857143,
+            "test_f1": 0.8366013071895425,
+            "test_roc_auc": 0.9770129870129871,
+            "false_alarm_rate_pct": 5.76,
+            "avg_lead_time_days": 34.0,
+            "confusion_matrix": [
+                [
+                    311,
+                    19
+                ],
+                [
+                    6,
+                    64
+                ]
+            ]
+        },
+        "Decision Tree": {
+            "cv_f1_mean": 0.5356704613261376,
+            "cv_f1_std": 0.03853101729776982,
+            "cv_recall_mean": 0.7133116883116883,
+            "cv_auc_mean": 0.792943477905742,
+            "test_accuracy": 0.8475,
+            "test_precision": 0.550561797752809,
+            "test_recall": 0.7,
+            "test_f1": 0.6163522012578616,
+            "test_roc_auc": 0.835930735930736,
+            "false_alarm_rate_pct": 12.12,
+            "avg_lead_time_days": 34.4,
+            "confusion_matrix": [
+                [
+                    290,
+                    40
+                ],
+                [
+                    21,
+                    49
+                ]
+            ]
+        },
+        "Random Forest": {
+            "cv_f1_mean": 0.6832537722166128,
+            "cv_f1_std": 0.02936444639867346,
+            "cv_recall_mean": 0.6166883116883117,
+            "cv_auc_mean": 0.94603777668872,
+            "test_accuracy": 0.9225,
+            "test_precision": 0.819672131147541,
+            "test_recall": 0.7142857142857143,
+            "test_f1": 0.7633587786259542,
+            "test_roc_auc": 0.9549783549783549,
+            "false_alarm_rate_pct": 3.33,
+            "avg_lead_time_days": 34.0,
+            "confusion_matrix": [
+                [
+                    319,
+                    11
+                ],
+                [
+                    20,
+                    50
+                ]
+            ]
+        },
+        "Gradient Boosting": {
+            "cv_f1_mean": 0.6870408049043192,
+            "cv_f1_std": 0.04941120089717556,
+            "cv_recall_mean": 0.5877272727272727,
+            "cv_auc_mean": 0.9570638528138528,
+            "test_accuracy": 0.9325,
+            "test_precision": 0.8909090909090909,
+            "test_recall": 0.7,
+            "test_f1": 0.784,
+            "test_roc_auc": 0.9729004329004329,
+            "false_alarm_rate_pct": 1.82,
+            "avg_lead_time_days": 34.6,
+            "confusion_matrix": [
+                [
+                    324,
+                    6
+                ],
+                [
+                    21,
+                    49
+                ]
+            ]
+        }
+    },
+    "continuous_score_regressors": {
+        "Ridge Regression": {
+            "rmse": 4.263838252537454,
+            "r2": 0.8944581039340427
+        },
+        "Random Forest Regressor": {
+            "rmse": 6.88655099318894,
+            "r2": 0.7246868316449737
+        },
+        "Gradient Boosting Regressor": {
+            "rmse": 4.732523981546884,
+            "r2": 0.8699803191105162
+        }
+    },
+    "multiclass_accuracy": 0.8075,
+    "best_binary_detector": "Logistic Regression",
+    "best_score_regressor": "Ridge Regression"
+}

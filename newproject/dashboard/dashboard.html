@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — BurnoutIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .welcome-banner {
+      background: linear-gradient(135deg, rgba(79,70,229,0.12), rgba(139,92,246,0.1));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .summary-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 1280px) {
+      .summary-grid-5 { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .summary-grid-5 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <nav class="topnav">
+    <div class="topnav-left">
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <span class="logo-text">BurnoutIQ</span>
+      </a>
+    </div>
+    <div class="topnav-right">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="profile.html" class="nav-profile" aria-label="Profile">
+        <div class="avatar" id="navAvatar">S</div>
+      </a>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item" data-page="home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="dashboard.html" class="nav-item active" data-page="dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="assessment.html" class="nav-item" data-page="assessment">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Assessment</span>
+      </a>
+      <a href="results.html" class="nav-item" data-page="results">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span>Results</span>
+      </a>
+      <a href="analytics.html" class="nav-item" data-page="analytics">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Analytics</span>
+      </a>
+      <a href="recommendations.html" class="nav-item" data-page="recommendations">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span>Recommendations</span>
+      </a>
+      <a href="profile.html" class="nav-item" data-page="profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Welcome Banner -->
+    <section class="welcome-banner animate-fadeIn">
+      <div>
+        <div class="text-xs font-semibold text-primary mb-4" id="currentDateText">Loading date...</div>
+        <h1 id="greetingText">Welcome back, Student!</h1>
+        <p class="text-sm text-secondary mt-4" id="motivationalText">Loading daily insight...</p>
+      </div>
+      <div class="flex gap-12 flex-wrap">
+        <a href="assessment.html" class="btn btn-primary">
+          <span>📝</span> Take Burnout Assessment
+        </a>
+        <a href="results.html" class="btn btn-secondary">View Latest Results</a>
+      </div>
+    </section>
+
+    <!-- Baseline Notice if no assessment saved -->
+    <div id="baselineNotice" class="card mb-24 hidden" style="border-left: 4px solid var(--primary); padding: 16px 20px;">
+      <div class="flex justify-between items-center flex-wrap gap-12">
+        <div>
+          <strong>Showing Healthy Baseline Defaults</strong>
+          <p class="text-sm text-secondary">Complete your first burnout assessment to personalize your dashboard with your own study and wellness metrics.</p>
+        </div>
+        <a href="assessment.html" class="btn btn-primary btn-sm">Start Now</a>
+      </div>
+    </div>
+
+    <!-- 5 Summary Cards -->
+    <section class="summary-grid-5">
+      <div class="stat-card">
+        <div class="flex justify-between items-center">
+          <span class="stat-card-label">Burnout Risk Level</span>
+          <span class="stat-card-icon" style="background: rgba(79,70,229,0.12); color: var(--primary);">🎯</span>
+        </div>
+        <div id="cardRiskBadge" class="mt-4"><span class="badge badge-success">Low Risk</span></div>
+        <div class="text-xs text-muted" id="cardRiskScore">Score: 26.5 / 100</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="flex justify-between items-center">
+          <span class="stat-card-label">Avg Daily Study</span>
+          <span class="stat-card-icon" style="background: rgba(59,130,246,0.12); color: #3B82F6;">📖</span>
+        </div>
+        <div class="stat-card-value" id="cardStudyHours">4.5 hrs</div>
+        <div class="text-xs text-muted">Healthy target: 4.5 hrs/day</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="flex justify-between items-center">
+          <span class="stat-card-label">Sleep Duration</span>
+          <span class="stat-card-icon" style="background: rgba(16,185,129,0.12); color: var(--success);">😴</span>
+        </div>
+        <div class="stat-card-value" id="cardSleepHours">7.8 hrs</div>
+        <div class="text-xs text-muted" id="cardSleepStatus">Optimal recovery</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="flex justify-between items-center">
+          <span class="stat-card-label">Stress Level</span>
+          <span class="stat-card-icon" style="background: rgba(245,158,11,0.12); color: var(--warning);">🧠</span>
+        </div>
+        <div class="stat-card-value" id="cardStressLevel">3.5 / 10</div>
+        <div class="progress-bar mt-4">
+          <div class="progress-bar-fill" id="cardStressBar" style="width: 35%; background: var(--warning);"></div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="flex justify-between items-center">
+          <span class="stat-card-label">Study Consistency</span>
+          <span class="stat-card-icon" style="background: rgba(139,92,246,0.12); color: var(--secondary);">📈</span>
+        </div>
+        <div class="stat-card-value" id="cardConsistency">88%</div>
+        <div class="text-xs text-success">Based on attendance &amp; pacing</div>
+      </div>
+    </section>
+
+    <!-- Charts Row 1 -->
+    <section class="grid-2 mb-24" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Weekly Study Hours</h3>
+            <p class="card-subtitle">Daily focused study distribution</p>
+          </div>
+          <a href="analytics.html" class="card-link text-sm">Full Analytics →</a>
+        </div>
+        <div class="chart-container" style="height: 260px;">
+          <canvas id="weeklyStudyChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Sleep vs Study Hours</h3>
+            <p class="card-subtitle">7-day recovery balance comparison</p>
+          </div>
+        </div>
+        <div class="chart-container" style="height: 260px;">
+          <canvas id="sleepVsStudyChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts Row 2 + Recommendations -->
+    <section class="grid-2 mb-24" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Stress &amp; Consistency Trends</h3>
+            <p class="card-subtitle">Weekly perceived pressure trajectory</p>
+          </div>
+        </div>
+        <div class="chart-container" style="height: 250px;">
+          <canvas id="stressTrendChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Top Personalized Actions</h3>
+            <p class="card-subtitle">Priority wellness &amp; study interventions</p>
+          </div>
+          <a href="recommendations.html" class="card-link text-sm">View All →</a>
+        </div>
+        <div id="dashRecsList"></div>
+      </div>
+    </section>
+
+    <!-- Cohort & Recent Activity -->
+    <section class="grid-2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Recent Assessment History</h3>
+            <p class="card-subtitle">Your saved burnout check-ins</p>
+          </div>
+        </div>
+        <div id="recentHistoryList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Cohort Benchmark Explorer</h3>
+            <p class="card-subtitle">Click a sample student profile to inspect in Results</p>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Study</th>
+                <th>Sleep</th>
+                <th>Score</th>
+                <th>Risk</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cohortPreviewBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const profile = getProfileData();
+      const firstName = profile.name ? profile.name.split(' ')[0] : 'Student';
+      document.getElementById('greetingText').textContent = `${getGreeting()}, ${firstName}!`;
+      document.getElementById('currentDateText').textContent = formatDate(new Date());
+      document.getElementById('motivationalText').textContent = generateMotivationalQuote();
+      if (profile.name) {
+        document.getElementById('navAvatar').textContent = profile.name.charAt(0).toUpperCase();
+      }
+
+      const saved = getAssessmentData();
+      let currentParams;
+      if (saved) {
+        currentParams = saved;
+      } else {
+        document.getElementById('baselineNotice').classList.remove('hidden');
+        currentParams = {
+          study: HEALTHY_BASELINES.study_hours,
+          attendance: HEALTHY_BASELINES.attendance,
+          gpa: HEALTHY_BASELINES.gpa,
+          exams: HEALTHY_BASELINES.exams,
+          backlog: HEALTHY_BASELINES.backlog,
+          sleep: HEALTHY_BASELINES.sleep,
+          screen: HEALTHY_BASELINES.screen,
+          exercise: HEALTHY_BASELINES.exercise,
+          pressure: HEALTHY_BASELINES.pressure,
+          parental: HEALTHY_BASELINES.parental,
+          financial: HEALTHY_BASELINES.financial,
+          social: HEALTHY_BASELINES.social
+        };
+      }
+
+      const result = calculateBurnoutScore(currentParams);
+
+      // Update summary cards
+      const badgeClass = result.riskLevel === 2 ? 'badge-danger' : (result.riskLevel === 1 ? 'badge-warning' : 'badge-success');
+      document.getElementById('cardRiskBadge').innerHTML = `<span class="badge ${badgeClass}">${result.riskLabel}</span>`;
+      document.getElementById('cardRiskScore').textContent = `Score: ${result.compositeScore} / 100`;
+      document.getElementById('cardStudyHours').textContent = `${Number(currentParams.study).toFixed(1)} hrs`;
+      document.getElementById('cardSleepHours').textContent = `${Number(currentParams.sleep).toFixed(1)} hrs`;
+      document.getElementById('cardSleepStatus').textContent = currentParams.sleep >= 7 ? 'Optimal recovery' : (currentParams.sleep >= 6 ? 'Mild sleep debt' : 'Sleep deficit alert');
+      document.getElementById('cardStressLevel').textContent = `${currentParams.pressure} / 10`;
+      document.getElementById('cardStressBar').style.width = `${(currentParams.pressure / 10) * 100}%`;
+      document.getElementById('cardConsistency').textContent = `${Math.round(currentParams.attendance)}%`;
+
+      // Recommendations
+      const recs = generateRecommendations(currentParams).slice(0, 3);
+      const recsEl = document.getElementById('dashRecsList');
+      recsEl.innerHTML = recs.map(r => `
+        <div class="rec-card ${r.urgency}">
+          <div class="rec-tag">${r.icon} ${r.category} • ${r.urgency.toUpperCase()}</div>
+          <div class="rec-title">${r.title}</div>
+          <div class="rec-desc">${r.action}</div>
+        </div>
+      `).join('');
+
+      // History
+      const history = getAssessmentHistory().slice().reverse().slice(0, 4);
+      const histEl = document.getElementById('recentHistoryList');
+      if (history.length === 0) {
+        histEl.innerHTML = `
+          <div class="empty-state" style="padding: 28px 16px;">
+            <div class="empty-state-icon">📋</div>
+            <div class="empty-state-title">No Assessments Yet</div>
+            <div class="empty-state-desc">Take your first burnout check-in to start tracking your progress over time.</div>
+            <a href="assessment.html" class="btn btn-primary btn-sm">Start Assessment</a>
+          </div>
+        `;
+      } else {
+        histEl.innerHTML = history.map(h => {
+          const res = calculateBurnoutScore(h);
+          const bClass = res.riskLevel === 2 ? 'badge-danger' : (res.riskLevel === 1 ? 'badge-warning' : 'badge-success');
+          return `
+            <div class="flex justify-between items-center p-16 mb-8 rounded border" style="background: var(--bg-secondary);">
+              <div>
+                <div class="font-semibold text-sm">${formatShortDate(h.timestamp)}</div>
+                <div class="text-xs text-muted">Study: ${h.study}h • Sleep: ${h.sleep}h</div>
+              </div>
+              <div class="flex items-center gap-12">
+                <strong>${res.compositeScore}</strong>
+                <span class="badge ${bClass}">${res.riskLabel}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Cohort preview
+      const cohortBody = document.getElementById('cohortPreviewBody');
+      cohortBody.innerHTML = SAMPLE_STUDENTS.slice(0, 5).map(s => {
+        const bClass = s.risk === 2 ? 'badge-danger' : (s.risk === 1 ? 'badge-warning' : 'badge-success');
+        const label = s.risk === 2 ? 'High' : (s.risk === 1 ? 'Moderate' : 'Low');
+        return `
+          <tr>
+            <td><strong>${s.id}</strong></td>
+            <td>${s.study}h</td>
+            <td>${s.sleep}h</td>
+            <td><strong>${s.score}</strong></td>
+            <td><span class="badge ${bClass}">${label}</span></td>
+            <td><button class="btn btn-ghost btn-sm" onclick="loadSampleStudent('${s.id}')">Inspect</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      // Charts
+      const weekly = generateWeeklyStudyData(7);
+      const sleepData = generateSleepData(7);
+      const stressData = generateStressData(7);
+
+      new Chart(document.getElementById('weeklyStudyChart'), {
+        type: 'bar',
+        data: {
+          labels: weekly.labels,
+          datasets: [{
+            label: 'Study Hours',
+            data: weekly.data,
+            backgroundColor: 'rgba(79, 70, 229, 0.8)',
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, max: 10 } }
+        }
+      });
+
+      new Chart(document.getElementById('sleepVsStudyChart'), {
+        type: 'line',
+        data: {
+          labels: weekly.labels,
+          datasets: [
+            {
+              label: 'Sleep (hrs)',
+              data: sleepData,
+              borderColor: '#10B981',
+              backgroundColor: 'rgba(16, 185, 129, 0.12)',
+              tension: 0.35,
+              fill: true
+            },
+            {
+              label: 'Study (hrs)',
+              data: weekly.data,
+              borderColor: '#4F46E5',
+              backgroundColor: 'rgba(79, 70, 229, 0.08)',
+              tension: 0.35,
+              fill: true
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 11 } }
+        }
+      });
+
+      new Chart(document.getElementById('stressTrendChart'), {
+        type: 'line',
+        data: {
+          labels: weekly.labels,
+          datasets: [{
+            label: 'Stress Level (1-10)',
+            data: stressData,
+            borderColor: '#F59E0B',
+            backgroundColor: 'rgba(245, 158, 11, 0.15)',
+            tension: 0.4,
+            fill: true
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, max: 10 } }
+        }
+      });
+    });
+
+    function loadSampleStudent(id) {
+      const s = SAMPLE_STUDENTS.find(item => item.id === id);
+      if (!s) return;
+      saveAssessmentData({
+        study: s.study,
+        attendance: s.att,
+        gpa: s.gpa,
+        exams: 3,
+        backlog: s.backlog,
+        sleep: s.sleep,
+        screen: s.screen,
+        exercise: s.exercise,
+        pressure: s.pressure,
+        parental: s.parental,
+        financial: s.financial,
+        social: s.social
+      });
+      window.location.href = 'results.html';
+    }
+  </script>
+</body>
+</html>

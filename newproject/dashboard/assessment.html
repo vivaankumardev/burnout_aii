@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burnout Assessment — BurnoutIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .wizard-container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .preset-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+    .step-panel { display: none; }
+    .step-panel.active { display: block; animation: slideUp 0.35s ease; }
+    .step-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .pressure-cards {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .pressure-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      background: var(--bg-secondary);
+    }
+    .pressure-card:hover { border-color: var(--primary-light); }
+    .pressure-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-50, rgba(79,70,229,0.1));
+    }
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .review-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    @media (max-width: 640px) {
+      .pressure-cards { grid-template-columns: repeat(2, 1fr); }
+      .review-grid { grid-template-columns: 1fr; }
+      .step-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="topnav-left">
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <span class="logo-text">BurnoutIQ</span>
+      </a>
+    </div>
+    <div class="topnav-right">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="profile.html" class="nav-profile"><div class="avatar">S</div></a>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item" data-page="home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="dashboard.html" class="nav-item" data-page="dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="assessment.html" class="nav-item active" data-page="assessment">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Assessment</span>
+      </a>
+      <a href="results.html" class="nav-item" data-page="results">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span>Results</span>
+      </a>
+      <a href="analytics.html" class="nav-item" data-page="analytics">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Analytics</span>
+      </a>
+      <a href="recommendations.html" class="nav-item" data-page="recommendations">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span>Recommendations</span>
+      </a>
+      <a href="profile.html" class="nav-item" data-page="profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+    <div class="wizard-container">
+      <div class="mb-24">
+        <h1>Burnout &amp; Study Factor Assessment</h1>
+        <p class="text-secondary mt-4">A calm, 5-step check-in to evaluate your academic workload, recovery, and wellness balance.</p>
+      </div>
+
+      <!-- Quick Persona Presets -->
+      <div class="preset-bar">
+        <span class="text-xs font-semibold text-muted">Quick-load persona:</span>
+        <button class="btn btn-secondary btn-sm" onclick="loadPreset('healthy')">🌱 Healthy</button>
+        <button class="btn btn-secondary btn-sm" onclick="loadPreset('exam')">⚡ Pre-Exam</button>
+        <button class="btn btn-secondary btn-sm" onclick="loadPreset('crisis')">🚨 Crisis</button>
+        <button class="btn btn-secondary btn-sm" onclick="loadPreset('disengaged')">📉 Disengaged</button>
+        <button class="btn btn-secondary btn-sm" onclick="loadPreset('financial')">💼 Financial Strain</button>
+      </div>
+
+      <!-- Progress Stepper -->
+      <div class="assessment-progress" id="progressStepper">
+        <div class="progress-step">
+          <div>
+            <div class="progress-dot active" id="dot1">1</div>
+            <div class="progress-label">Workload</div>
+          </div>
+          <div class="progress-line" id="line1"></div>
+        </div>
+        <div class="progress-step">
+          <div>
+            <div class="progress-dot" id="dot2">2</div>
+            <div class="progress-label">Sleep &amp; Health</div>
+          </div>
+          <div class="progress-line" id="line2"></div>
+        </div>
+        <div class="progress-step">
+          <div>
+            <div class="progress-dot" id="dot3">3</div>
+            <div class="progress-label">Stress</div>
+          </div>
+          <div class="progress-line" id="line3"></div>
+        </div>
+        <div class="progress-step">
+          <div>
+            <div class="progress-dot" id="dot4">4</div>
+            <div class="progress-label">Support</div>
+          </div>
+          <div class="progress-line" id="line4"></div>
+        </div>
+        <div class="progress-step">
+          <div>
+            <div class="progress-dot" id="dot5">5</div>
+            <div class="progress-label">Review</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wizard Card -->
+      <div class="step-card">
+        <!-- STEP 1: Academic Workload -->
+        <div class="step-panel active" id="step1">
+          <h2 class="mb-4">1. Academic Workload &amp; Performance</h2>
+          <p class="text-sm text-muted mb-24">Tell us about your recent study hours, attendance, and upcoming academic commitments.</p>
+
+          <div class="slider-container">
+            <div class="slider-header">
+              <span class="slider-label">📖 Daily Study Hours</span>
+              <span class="slider-value" id="val_study">4.5 hrs</span>
+            </div>
+            <div class="slider-desc">Focused study outside regular lectures.</div>
+            <input type="range" id="in_study" min="1.0" max="14.0" step="0.5" value="4.5" oninput="syncValues()">
+          </div>
+
+          <div class="slider-container">
+            <div class="slider-header">
+              <span class="slider-label">🏫 Attendance Percentage</span>
+              <span class="slider-value" id="val_attendance">88%</span>
+            </div>
+            <div class="slider-desc">Most university programs require at least 75%.</div>
+            <input type="range" id="in_attendance" min="40" max="100" step="1" value="88" oninput="syncValues()">
+          </div>
+
+          <div class="slider-container">
+            <div class="slider-header">
+              <span class="slider-label">🎓 Current GPA (10-Point Scale)</span>
+              <span class="slider-value" id="val_gpa">8.50</span>
+            </div>
+            <div class="slider-desc">Your current cumulative grade point average.</div>
+            <input type="range" id="in_gpa" min="4.0" max="10.0" step="0.1" value="8.5" oninput="syncValues()">
+          </div>
+
+          <div class="slider-container">
+            <div class="slider-header">
+              <span class="slider-label">📝 Upcoming Exams (Next 3 Weeks)</span>
+              <span class="slider-value" id="val_exams">2 exams</span>
+            </div>
+            <div class="slider-desc">Exam clustering increases acute cognitive load.</div>
+            <input type="range" id="in_exams" min="0" max="8" step="1" value="2" oninput="syncValues()">
+          </div>
+
+          <div class="slider-container">
+            <div class="slider-header">
+              <span class="slider-label">⏳ Assignment Backlog Count</span>
+              <span class="slider-value" id="val_backlog">1 pending</span>
+            </div>
+            <div class="slider-desc">Overdue or pending submissions.</div>
+            <input type="range" id="in_backlog" min="0" max="12" step="1" value="1" oninput="syncValues()">
+          </div>
+
+          <div class="step-footer">
+            <button class="btn btn-ghost" onclick="saveDraft()">Save Progress</button>
+            <button class="btn btn-primary" onclick="goToStep(2)">Next: Sleep &amp; Recovery →</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Sleep & Recovery -->
+        <div class="step-panel" id="step2">
+          <h2 class="mb-4">2. Sleep, Screen Habits &amp; Physical Activity</h2>
+          <p class="text-sm text-muted mb-24">Physiological recovery is the strongest buffer against academic exhaustion.</p>
+
+          <div class="slider-container">
+            <div class="slider-header">
+              <span class="slider-label">🌙 Nightly Sleep Duration</span>
+              <span class="slider-value" id="val_sleep">7.8 hrs</span>
+            </div>
+            <div class="slider-desc">Sleeping under 6 hours impairs memory consolidation and mood.</div>
+            <input type="range" id="in_sleep" min="3.5" max="10.0" step="0.5" value="7.8" oninput="syncValues()">
+          </div>
+
+          <div class="slider-container">
+            <div class="slider-header">
+              <span class="slider-label">📱 Recreational Screen Time</span>
+              <span class="slider-value" id="val_screen">3.0 hrs</span>
+            </div>
+            <div class="slider-desc">Daily non-academic screen exposure (social media, streaming, gaming).</div>
+            <input type="range" id="in_screen" min="1.0" max="12.0" step="0.5" value="3.0" oninput="syncValues()">
+          </div>
+
+          <div class="slider-container">
+            <div class="slider-header">
+              <span class="slider-label">🏃 Physical Activity &amp; Breaks</span>
+              <span class="slider-value" id="val_exercise">5.0 hrs/wk</span>
+            </div>
+            <div class="slider-desc">Weekly exercise, sports, or brisk walking.</div>
+            <input type="range" id="in_exercise" min="0.0" max="14.0" step="0.5" value="5.0" oninput="syncValues()">
+          </div>
+
+          <div class="step-footer">
+            <button class="btn btn-secondary" onclick="goToStep(1)">← Previous</button>
+            <button class="btn btn-primary" onclick="goToStep(3)">Next: Stress &amp; Wellbeing →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Stress & Emotional Wellbeing -->
+        <div class="step-panel" id="step3">
+          <h2 class="mb-4">3. Stress &amp; Emotional Wellbeing</h2>
+          <p class="text-sm text-muted mb-24">Rate the intensity of academic, family, and financial pressures you've felt recently.</p>
+
+          <div class="form-group">
+            <label class="form-label">🧠 Perceived Academic Pressure (<span id="val_pressure_txt">4 / 10</span>)</label>
+            <div class="pressure-cards" id="pressureCards">
+              <div class="pressure-card" data-val="2" onclick="selectPressure(2)">
+                <div style="font-size: 1.5rem;">😊</div>
+                <div class="text-xs font-semibold mt-4">Low (2)</div>
+              </div>
+              <div class="pressure-card selected" data-val="4" onclick="selectPressure(4)">
+                <div style="font-size: 1.5rem;">🙂</div>
+                <div class="text-xs font-semibold mt-4">Mild (4)</div>
+              </div>
+              <div class="pressure-card" data-val="6" onclick="selectPressure(6)">
+                <div style="font-size: 1.5rem;">😐</div>
+                <div class="text-xs font-semibold mt-4">Moderate (6)</div>
+              </div>
+              <div class="pressure-card" data-val="8" onclick="selectPressure(8)">
+                <div style="font-size: 1.5rem;">😟</div>
+                <div class="text-xs font-semibold mt-4">High (8)</div>
+              </div>
+              <div class="pressure-card" data-val="10" onclick="selectPressure(10)">
+                <div style="font-size: 1.5rem;">😰</div>
+                <div class="text-xs font-semibold mt-4">Severe (10)</div>
+              </div>
+            </div>
+            <input type="hidden" id="in_pressure" value="4">
+          </div>
+
+          <div class="slider-container">
+            <div class="slider-header">
+              <span class="slider-label">👨‍👩‍👧 Parental &amp; Family Expectations</span>
+              <span class="slider-value" id="val_parental">4 / 10</span>
+            </div>
+            <div class="slider-desc">External pressure regarding grades or career path.</div>
+            <input type="range" id="in_parental" min="1" max="10" step="1" value="4" oninput="syncValues()">
+          </div>
+
+          <div class="slider-container">
+            <div class="slider-header">
+              <span class="slider-label">💵 Financial Stress Level</span>
+              <span class="slider-value" id="val_financial">3 / 10</span>
+            </div>
+            <div class="slider-desc">Tuition, living expenses, or part-time job strain.</div>
+            <input type="range" id="in_financial" min="1" max="10" step="1" value="3" oninput="syncValues()">
+          </div>
+
+          <div class="step-footer">
+            <button class="btn btn-secondary" onclick="goToStep(2)">← Previous</button>
+            <button class="btn btn-primary" onclick="goToStep(4)">Next: Support Network →</button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Social & Support -->
+        <div class="step-panel" id="step4">
+          <h2 class="mb-4">4. Social &amp; Peer Support</h2>
+          <p class="text-sm text-muted mb-24">Strong peer and mentor connections significantly protect against academic cynicism.</p>
+
+          <div class="slider-container">
+            <div class="slider-header">
+              <span class="slider-label">🤝 Social &amp; Peer Support Score</span>
+              <span class="slider-value" id="val_social">8 / 10</span>
+            </div>
+            <div class="slider-desc">How supported you feel by friends, classmates, or mentors.</div>
+            <input type="range" id="in_social" min="1" max="10" step="1" value="8" oninput="syncValues()">
+          </div>
+
+          <div class="form-group mt-20">
+            <label class="form-label" for="in_notes">Additional Context (Optional)</label>
+            <textarea id="in_notes" class="form-textarea" placeholder="Any upcoming deadlines, personal notes, or goals for this week..."></textarea>
+          </div>
+
+          <div class="step-footer">
+            <button class="btn btn-secondary" onclick="goToStep(3)">← Previous</button>
+            <button class="btn btn-primary" onclick="goToStep(5)">Review &amp; Submit →</button>
+          </div>
+        </div>
+
+        <!-- STEP 5: Review & Submit -->
+        <div class="step-panel" id="step5">
+          <h2 class="mb-4">5. Review Your Responses</h2>
+          <p class="text-sm text-muted mb-20">Verify your inputs before running the burnout factor analysis.</p>
+
+          <div class="review-grid mb-24" id="reviewGrid"></div>
+
+          <div class="card mb-20" style="background: var(--bg-secondary); padding: 14px 18px;">
+            <p class="text-xs text-secondary">
+              ⚕️ <strong>Educational Screening Notice:</strong> BurnoutIQ is an educational wellness screening tool, not a medical or clinical diagnosis. If you are experiencing severe distress, please reach out to your campus counseling center.
+            </p>
+          </div>
+
+          <div class="step-footer">
+            <button class="btn btn-secondary" onclick="goToStep(4)">← Back to Edit</button>
+            <button class="btn btn-primary btn-lg" onclick="submitAssessment()">Analyze My Study Habits ✨</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    let currentStep = 1;
+
+    function syncValues() {
+      document.getElementById('val_study').textContent = parseFloat(document.getElementById('in_study').value).toFixed(1) + ' hrs';
+      document.getElementById('val_attendance').textContent = document.getElementById('in_attendance').value + '%';
+      document.getElementById('val_gpa').textContent = parseFloat(document.getElementById('in_gpa').value).toFixed(2);
+      document.getElementById('val_exams').textContent = document.getElementById('in_exams').value + ' exams';
+      document.getElementById('val_backlog').textContent = document.getElementById('in_backlog').value + ' pending';
+      document.getElementById('val_sleep').textContent = parseFloat(document.getElementById('in_sleep').value).toFixed(1) + ' hrs';
+      document.getElementById('val_screen').textContent = parseFloat(document.getElementById('in_screen').value).toFixed(1) + ' hrs';
+      document.getElementById('val_exercise').textContent = parseFloat(document.getElementById('in_exercise').value).toFixed(1) + ' hrs/wk';
+      document.getElementById('val_parental').textContent = document.getElementById('in_parental').value + ' / 10';
+      document.getElementById('val_financial').textContent = document.getElementById('in_financial').value + ' / 10';
+      document.getElementById('val_social').textContent = document.getElementById('in_social').value + ' / 10';
+    }
+
+    function selectPressure(val) {
+      document.getElementById('in_pressure').value = val;
+      document.getElementById('val_pressure_txt').textContent = `${val} / 10`;
+      document.querySelectorAll('.pressure-card').forEach(c => {
+        c.classList.toggle('selected', parseInt(c.dataset.val, 10) === val);
+      });
+    }
+
+    function goToStep(step) {
+      currentStep = step;
+      document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`step${step}`).classList.add('active');
+
+      for (let i = 1; i <= 5; i++) {
+        const dot = document.getElementById(`dot${i}`);
+        dot.classList.remove('active', 'completed');
+        if (i < step) dot.classList.add('completed');
+        else if (i === step) dot.classList.add('active');
+
+        const line = document.getElementById(`line${i}`);
+        if (line) {
+          line.classList.toggle('completed', i < step);
+        }
+      }
+
+      if (step === 5) populateReview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function collectFormData() {
+      return {
+        study: parseFloat(document.getElementById('in_study').value),
+        attendance: parseFloat(document.getElementById('in_attendance').value),
+        gpa: parseFloat(document.getElementById('in_gpa').value),
+        exams: parseInt(document.getElementById('in_exams').value, 10),
+        backlog: parseInt(document.getElementById('in_backlog').value, 10),
+        sleep: parseFloat(document.getElementById('in_sleep').value),
+        screen: parseFloat(document.getElementById('in_screen').value),
+        exercise: parseFloat(document.getElementById('in_exercise').value),
+        pressure: parseInt(document.getElementById('in_pressure').value, 10),
+        parental: parseInt(document.getElementById('in_parental').value, 10),
+        financial: parseInt(document.getElementById('in_financial').value, 10),
+        social: parseInt(document.getElementById('in_social').value, 10),
+        notes: document.getElementById('in_notes').value.trim()
+      };
+    }
+
+    function populateReview() {
+      const d = collectFormData();
+      const items = [
+        ['Daily Study Hours', `${d.study} hrs`, 1],
+        ['Attendance', `${d.attendance}%`, 1],
+        ['Current GPA', d.gpa.toFixed(2), 1],
+        ['Upcoming Exams', `${d.exams}`, 1],
+        ['Assignment Backlog', `${d.backlog}`, 1],
+        ['Nightly Sleep', `${d.sleep} hrs`, 2],
+        ['Screen Time', `${d.screen} hrs`, 2],
+        ['Physical Activity', `${d.exercise} hrs/wk`, 2],
+        ['Academic Pressure', `${d.pressure} / 10`, 3],
+        ['Parental Expectations', `${d.parental} / 10`, 3],
+        ['Financial Stress', `${d.financial} / 10`, 3],
+        ['Social Support', `${d.social} / 10`, 4]
+      ];
+      document.getElementById('reviewGrid').innerHTML = items.map(([label, val, step]) => `
+        <div class="review-item">
+          <div>
+            <div class="text-xs text-muted">${label}</div>
+            <div class="font-bold">${val}</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="goToStep(${step})">Edit</button>
+        </div>
+      `).join('');
+    }
+
+    function loadPreset(name) {
+      const p = PRESETS[name];
+      if (!p) return;
+      document.getElementById('in_study').value = p.study;
+      document.getElementById('in_attendance').value = p.attendance;
+      document.getElementById('in_gpa').value = p.gpa;
+      document.getElementById('in_exams').value = p.exams;
+      document.getElementById('in_backlog').value = p.backlog;
+      document.getElementById('in_sleep').value = p.sleep;
+      document.getElementById('in_screen').value = p.screen;
+      document.getElementById('in_exercise').value = p.exercise;
+      document.getElementById('in_parental').value = p.parental;
+      document.getElementById('in_financial').value = p.financial;
+      document.getElementById('in_social').value = p.social;
+
+      // Snap pressure to nearest card or exact value
+      const snapped = [2, 4, 6, 8, 10].reduce((a, b) => Math.abs(b - p.pressure) < Math.abs(a - p.pressure) ? b : a);
+      selectPressure(snapped);
+      document.getElementById('in_pressure').value = p.pressure;
+      document.getElementById('val_pressure_txt').textContent = `${p.pressure} / 10`;
+
+      syncValues();
+      if (currentStep === 5) populateReview();
+      showToast(`Loaded "${name}" student profile`, 'info');
+    }
+
+    function saveDraft() {
+      localStorage.setItem('burnoutiq-draft', JSON.stringify(collectFormData()));
+      showToast('Assessment progress saved!', 'success');
+    }
+
+    function submitAssessment() {
+      const data = collectFormData();
+      saveAssessmentData(data);
+      localStorage.removeItem('burnoutiq-draft');
+      showToast('Analysis complete! Redirecting to results...', 'success');
+      setTimeout(() => {
+        window.location.href = 'results.html';
+      }, 900);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const draft = localStorage.getItem('burnoutiq-draft');
+      if (draft) {
+        try {
+          const d = JSON.parse(draft);
+          document.getElementById('in_study').value = d.study ?? 4.5;
+          document.getElementById('in_attendance').value = d.attendance ?? 88;
+          document.getElementById('in_gpa').value = d.gpa ?? 8.5;
+          document.getElementById('in_exams').value = d.exams ?? 2;
+          document.getElementById('in_backlog').value = d.backlog ?? 1;
+          document.getElementById('in_sleep').value = d.sleep ?? 7.8;
+          document.getElementById('in_screen').value = d.screen ?? 3.0;
+          document.getElementById('in_exercise').value = d.exercise ?? 5.0;
+          document.getElementById('in_parental').value = d.parental ?? 4;
+          document.getElementById('in_financial').value = d.financial ?? 3;
+          document.getElementById('in_social').value = d.social ?? 8;
+          if (d.notes) document.getElementById('in_notes').value = d.notes;
+          if (d.pressure) selectPressure(d.pressure);
+        } catch (e) {}
+      }
+      syncValues();
+    });
+  </script>
+</body>
+</html>

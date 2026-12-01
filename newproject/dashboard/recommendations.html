@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recommendations — BurnoutIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .cat-tab {
+      padding: 8px 16px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .cat-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .cat-tab.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .recs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .rec-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .rec-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .rec-tile.high { border-left-color: var(--danger); }
+    .rec-tile.medium { border-left-color: var(--warning); }
+    .rec-tile.low { border-left-color: var(--success); }
+    .rec-tile.done { opacity: 0.65; }
+  </style>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="topnav-left">
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <span class="logo-text">BurnoutIQ</span>
+      </a>
+    </div>
+    <div class="topnav-right">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="profile.html" class="nav-profile"><div class="avatar">S</div></a>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item" data-page="home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="dashboard.html" class="nav-item" data-page="dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="assessment.html" class="nav-item" data-page="assessment">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Assessment</span>
+      </a>
+      <a href="results.html" class="nav-item" data-page="results">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span>Results</span>
+      </a>
+      <a href="analytics.html" class="nav-item" data-page="analytics">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Analytics</span>
+      </a>
+      <a href="recommendations.html" class="nav-item active" data-page="recommendations">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span>Recommendations</span>
+      </a>
+      <a href="profile.html" class="nav-item" data-page="profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+    <div class="flex justify-between items-center flex-wrap gap-16 mb-24">
+      <div>
+        <h1>Personalized Recommendation Center</h1>
+        <p class="text-sm text-secondary mt-4">Actionable study, sleep, and wellness habits tailored to your risk profile</p>
+      </div>
+      <div id="riskHeaderBadge"></div>
+    </div>
+
+    <!-- Progress Tracker -->
+    <section class="card mb-24">
+      <div class="flex justify-between items-center mb-8">
+        <strong class="text-sm" id="progressLabel">0 of 0 recommendations completed</strong>
+        <span class="text-sm font-bold text-primary" id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar progress-bar-lg">
+        <div class="progress-bar-fill" id="progressFill" style="width: 0%; background: var(--primary);"></div>
+      </div>
+    </section>
+
+    <!-- Category Filters -->
+    <div class="category-tabs">
+      <button class="cat-tab active" onclick="filterCategory('All', this)">All</button>
+      <button class="cat-tab" onclick="filterCategory('Study Improvement', this)">📚 Study Improvement</button>
+      <button class="cat-tab" onclick="filterCategory('Sleep Improvement', this)">😴 Sleep Improvement</button>
+      <button class="cat-tab" onclick="filterCategory('Stress Management', this)">🧘 Stress Management</button>
+      <button class="cat-tab" onclick="filterCategory('Time Management', this)">⏰ Time Management</button>
+      <button class="cat-tab" onclick="filterCategory('Physical Wellness', this)">🏃 Physical Wellness</button>
+    </div>
+
+    <!-- Recommendations Grid -->
+    <section class="recs-grid mb-24" id="recsGrid"></section>
+
+    <div class="card" style="background: var(--bg-secondary); padding: 16px 20px;">
+      <p class="text-xs text-secondary">
+        ⚕️ <strong>Note:</strong> These recommendations are for educational wellness purposes and do not replace professional medical or psychological advice.
+      </p>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    const STATIC_RECS = [
+      { id: 's1', category: 'Study Improvement', urgency: 'medium', icon: '📚', title: 'Use Active Recall', finding: 'Passive re-reading reduces retention efficiency.', action: 'Test yourself with closed-book summaries after each 30-minute study block.' },
+      { id: 's2', category: 'Study Improvement', urgency: 'low', icon: '🧠', title: 'Spaced Repetition (Anki)', finding: 'Cramming increases exam anxiety and fatigue.', action: 'Review flashcards at 1, 3, 7, and 14-day intervals for long-term mastery.' },
+      { id: 's3', category: 'Study Improvement', urgency: 'medium', icon: '🍅', title: 'Pomodoro Study Sprints', finding: 'Long uninterrupted sessions accelerate mental fatigue.', action: 'Study in 25-minute focused blocks followed by a 5-minute away-from-screen break.' },
+      { id: 's4', category: 'Sleep Improvement', urgency: 'high', icon: '🌙', title: '45-Minute Digital Curfew', finding: 'Blue light and late scrolling delay melatonin onset.', action: 'Put devices on Do Not Disturb 45 minutes before your target bedtime.' },
+      { id: 's5', category: 'Sleep Improvement', urgency: 'low', icon: '🛏️', title: 'Consistent Wake Time', finding: 'Irregular weekend sleep creates social jetlag.', action: 'Keep your wake-up time within a 30-minute window every day.' },
+      { id: 's6', category: 'Sleep Improvement', urgency: 'medium', icon: '☕', title: 'Afternoon Caffeine Cutoff', finding: 'Late caffeine fragments deep restorative sleep.', action: 'Avoid coffee, energy drinks, or strong tea after 2:00 PM.' },
+      { id: 's7', category: 'Stress Management', urgency: 'low', icon: '🧘', title: '10-Minute Mindfulness Reset', finding: 'Elevated cortisol impairs working memory.', action: 'Practice box breathing (4-4-4-4) or guided meditation between study blocks.' },
+      { id: 's8', category: 'Stress Management', urgency: 'medium', icon: '📓', title: 'Evening Worry Journaling', finding: 'Unprocessed stressors keep the brain alert at night.', action: 'Spend 5 minutes writing down tomorrow’s top 3 priorities before bed.' },
+      { id: 's9', category: 'Time Management', urgency: 'high', icon: '📊', title: 'Eisenhower Task Triage', finding: 'Large backlogs feel overwhelming without prioritization.', action: 'Rank pending assignments by deadline weight and tackle the highest-impact item first.' },
+      { id: 's10', category: 'Time Management', urgency: 'low', icon: '📅', title: 'Sunday Weekly Planning', finding: 'Ad-hoc scheduling increases decision fatigue.', action: 'Map out lectures, study blocks, and rest time every Sunday evening.' },
+      { id: 's11', category: 'Physical Wellness', urgency: 'medium', icon: '🚶', title: '30-Minute Daily Walk', finding: 'Sedentary study days reduce mood and energy.', action: 'Take a brisk 20–30 minute outdoor walk to lower systemic stress.' },
+      { id: 's12', category: 'Physical Wellness', urgency: 'low', icon: '💧', title: 'Hydration & Stretch Breaks', finding: 'Mild dehydration causes afternoon brain fog.', action: 'Drink a glass of water and stretch your neck and shoulders every hour.' }
+    ];
+
+    let allRecs = [];
+    let activeCategory = 'All';
+
+    function mapCategory(cat) {
+      if (cat.includes('Sleep')) return 'Sleep Improvement';
+      if (cat.includes('Workload')) return 'Time Management';
+      if (cat.includes('Stress') || cat.includes('Social') || cat.includes('Financial')) return 'Stress Management';
+      if (cat.includes('Physical') || cat.includes('Digital')) return 'Physical Wellness';
+      return 'Study Improvement';
+    }
+
+    function filterCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderGrid();
+    }
+
+    function toggleRecDone(id) {
+      let done = getCompletedRecs();
+      if (done.includes(id)) done = done.filter(x => x !== id);
+      else done.push(id);
+      saveCompletedRecs(done);
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const done = getCompletedRecs();
+      const filtered = activeCategory === 'All' ? allRecs : allRecs.filter(r => r.category === activeCategory);
+
+      const completedCount = allRecs.filter(r => done.includes(r.id)).length;
+      const pct = allRecs.length ? Math.round((completedCount / allRecs.length) * 100) : 0;
+      document.getElementById('progressLabel').textContent = `${completedCount} of ${allRecs.length} recommendations completed`;
+      document.getElementById('progressPct').textContent = `${pct}%`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+
+      document.getElementById('recsGrid').innerHTML = filtered.map(r => {
+        const isDone = done.includes(r.id);
+        const badgeCls = r.urgency === 'high' ? 'badge-danger' : (r.urgency === 'medium' ? 'badge-warning' : 'badge-success');
+        return `
+          <div class="rec-tile ${r.urgency} ${isDone ? 'done' : ''}">
+            <div class="flex justify-between items-center">
+              <span class="badge badge-primary">${r.icon} ${r.category}</span>
+              <span class="badge ${badgeCls}">${r.urgency.toUpperCase()}</span>
+            </div>
+            <h3 class="text-base">${r.title}</h3>
+            <p class="text-xs text-muted">${r.finding}</p>
+            <p class="text-sm text-secondary flex-1">${r.action}</p>
+            <div class="flex justify-between items-center mt-8 pt-8" style="border-top: 1px solid var(--border);">
+              <label class="flex items-center gap-8 text-xs font-semibold" style="cursor: pointer;">
+                <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleRecDone('${r.id}')">
+                <span>${isDone ? 'Completed' : 'Mark as completed'}</span>
+              </label>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const saved = getAssessmentData();
+      const params = saved || {
+        study: HEALTHY_BASELINES.study_hours, attendance: HEALTHY_BASELINES.attendance,
+        gpa: HEALTHY_BASELINES.gpa, exams: HEALTHY_BASELINES.exams, backlog: HEALTHY_BASELINES.backlog,
+        sleep: HEALTHY_BASELINES.sleep, screen: HEALTHY_BASELINES.screen, exercise: HEALTHY_BASELINES.exercise,
+        pressure: HEALTHY_BASELINES.pressure, parental: HEALTHY_BASELINES.parental,
+        financial: HEALTHY_BASELINES.financial, social: HEALTHY_BASELINES.social
+      };
+      const res = calculateBurnoutScore(params);
+      const bCls = res.riskLevel === 2 ? 'badge-danger' : (res.riskLevel === 1 ? 'badge-warning' : 'badge-success');
+      document.getElementById('riskHeaderBadge').innerHTML = `<span class="badge ${bCls}">${res.riskLabel} (${res.compositeScore}/100)</span>`;
+
+      const dynRecs = generateRecommendations(params).map((r, i) => ({
+        id: `dyn_${i}`,
+        category: mapCategory(r.category),
+        urgency: r.urgency,
+        icon: r.icon,
+        title: r.title,
+        finding: r.finding,
+        action: r.action
+      }));
+
+      allRecs = [...dynRecs, ...STATIC_RECS];
+      renderGrid();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burnout Analysis Results — BurnoutIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .results-hero {
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .sim-btn {
+      background: var(--bg-secondary);
+      border: 1.5px dashed var(--border-hover);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--text);
+      transition: var(--transition);
+    }
+    .sim-btn:hover { border-color: var(--primary); }
+    .sim-btn.active {
+      background: var(--success-light);
+      border: 1.5px solid var(--success);
+      color: var(--success);
+    }
+    @media (max-width: 860px) {
+      .results-hero { grid-template-columns: 1fr; text-align: center; }
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="topnav-left">
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <span class="logo-text">BurnoutIQ</span>
+      </a>
+    </div>
+    <div class="topnav-right">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="profile.html" class="nav-profile"><div class="avatar">S</div></a>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item" data-page="home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="dashboard.html" class="nav-item" data-page="dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="assessment.html" class="nav-item" data-page="assessment">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Assessment</span>
+      </a>
+      <a href="results.html" class="nav-item active" data-page="results">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span>Results</span>
+      </a>
+      <a href="analytics.html" class="nav-item" data-page="analytics">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Analytics</span>
+      </a>
+      <a href="recommendations.html" class="nav-item" data-page="recommendations">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span>Recommendations</span>
+      </a>
+      <a href="profile.html" class="nav-item" data-page="profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+    <div class="flex justify-between items-center flex-wrap gap-16 mb-24">
+      <div>
+        <h1>Burnout Analysis Results</h1>
+        <p class="text-sm text-secondary mt-4">Multi-factor psychometric screening &amp; personalized intervention plan</p>
+      </div>
+      <div class="flex gap-12 flex-wrap">
+        <button class="btn btn-secondary" onclick="copyReport()">📋 Copy Report</button>
+        <a href="assessment.html" class="btn btn-outline">Retake Assessment</a>
+        <a href="analytics.html" class="btn btn-primary">View Analytics</a>
+      </div>
+    </div>
+
+    <!-- Risk Overview Hero -->
+    <section class="results-hero" id="resultsHero">
+      <div class="text-center">
+        <div class="gauge-wrapper">
+          <svg class="gauge-svg" viewBox="0 0 200 200">
+            <circle class="gauge-track" cx="100" cy="100" r="90" />
+            <circle class="gauge-fill" id="gaugeArc" cx="100" cy="100" r="90" />
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-score" id="scoreNum">0.0</div>
+            <div class="gauge-label">Burnout Score</div>
+          </div>
+        </div>
+        <div class="mt-12">
+          <span class="pill pill-success" id="riskPill">
+            <span class="status-dot" style="background: white;"></span>
+            <span id="riskPillText">Low Risk</span>
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <div class="badge badge-primary mb-12">ML Model: Logistic Regression (ROC-AUC 0.977)</div>
+        <h2 id="leadTitle" class="mb-8">Early-Warning Assessment</h2>
+        <p id="leadDesc" class="text-secondary mb-20"></p>
+
+        <!-- 4 MBI-SS Subscales -->
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-4">
+              <span>🔥 Emotional Exhaustion</span>
+              <span id="lblExh">0 / 100</span>
+            </div>
+            <div class="progress-bar"><div class="progress-bar-fill" id="barExh" style="width: 0%; background: var(--danger);"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-4">
+              <span>🧊 Academic Cynicism</span>
+              <span id="lblCyn">0 / 100</span>
+            </div>
+            <div class="progress-bar"><div class="progress-bar-fill" id="barCyn" style="width: 0%; background: var(--warning);"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-4">
+              <span>📉 Reduced Efficacy</span>
+              <span id="lblIneff">0 / 100</span>
+            </div>
+            <div class="progress-bar"><div class="progress-bar-fill" id="barIneff" style="width: 0%; background: var(--secondary);"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-4">
+              <span>🛡️ Resilience Buffer</span>
+              <span id="lblRes">0 / 100</span>
+            </div>
+            <div class="progress-bar"><div class="progress-bar-fill" id="barRes" style="width: 0%; background: var(--success);"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What-If Simulator -->
+    <section class="card mb-24">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">🧪 "What-If" Intervention Simulator</h3>
+          <p class="card-subtitle">Toggle habit changes below to see your projected burnout score update in real time</p>
+        </div>
+        <span class="badge badge-primary" id="simDeltaBadge">No active simulations</span>
+      </div>
+      <div class="sim-grid">
+        <button class="sim-btn" id="sim_sleep" onclick="toggleSim('sleep')">
+          <span>🌙 +1.5 hrs Sleep Recovery</span>
+          <span class="text-xs font-bold">Simulate</span>
+        </button>
+        <button class="sim-btn" id="sim_backlog" onclick="toggleSim('backlog')">
+          <span>⏳ Clear 3 Backlog Tasks</span>
+          <span class="text-xs font-bold">Simulate</span>
+        </button>
+        <button class="sim-btn" id="sim_social" onclick="toggleSim('social')">
+          <span>🤝 Join Peer Study Circle (+3 Support)</span>
+          <span class="text-xs font-bold">Simulate</span>
+        </button>
+        <button class="sim-btn" id="sim_exercise" onclick="toggleSim('exercise')">
+          <span>🏃 +3 hrs/wk Physical Activity</span>
+          <span class="text-xs font-bold">Simulate</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Factor Analysis & Radar -->
+    <section class="grid-2 mb-24" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px;">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">📐 Factor Departure Analysis</h3>
+            <p class="card-subtitle">Comparison against healthy student baselines</p>
+          </div>
+        </div>
+        <div id="factorBars"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">🕸️ Wellness Radar Profile</h3>
+            <p class="card-subtitle">Your profile (indigo) vs healthy baseline (green dashed)</p>
+          </div>
+        </div>
+        <div class="radar-wrapper">
+          <svg id="radarSvg" viewBox="0 0 400 400"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Insights & Recommendations -->
+    <section class="grid-2 mb-24" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px;">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">🤖 AI-Generated Insights</h3>
+            <p class="card-subtitle">Key drivers, areas to improve, and positive strengths</p>
+          </div>
+        </div>
+        <div id="aiInsightsList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">💡 Personalized Recommendations</h3>
+            <p class="card-subtitle">Actionable steps tailored to your assessment</p>
+          </div>
+          <a href="recommendations.html" class="card-link text-sm">Checklist →</a>
+        </div>
+        <div id="recsContainer"></div>
+      </div>
+    </section>
+
+    <div class="card" style="background: var(--bg-secondary); padding: 16px 20px;">
+      <p class="text-xs text-secondary">
+        ⚕️ <strong>Disclaimer:</strong> This assessment is an educational wellness screening tool and does not constitute a medical or psychological diagnosis.
+      </p>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    let baseData = null;
+    const sims = { sleep: false, backlog: false, social: false, exercise: false };
+
+    function getEffectiveData() {
+      const d = { ...baseData };
+      if (sims.sleep) d.sleep = Math.min(10, d.sleep + 1.5);
+      if (sims.backlog) d.backlog = Math.max(0, d.backlog - 3);
+      if (sims.social) d.social = Math.min(10, d.social + 3);
+      if (sims.exercise) d.exercise = Math.min(14, d.exercise + 3);
+      return d;
+    }
+
+    function toggleSim(key) {
+      sims[key] = !sims[key];
+      document.getElementById(`sim_${key}`).classList.toggle('active', sims[key]);
+      renderResults();
+    }
+
+    function renderResults() {
+      const d = getEffectiveData();
+      const baseRes = calculateBurnoutScore(baseData);
+      const res = calculateBurnoutScore(d);
+
+      // Simulator badge
+      const delta = (res.compositeScore - baseRes.compositeScore).toFixed(1);
+      const anySim = Object.values(sims).some(Boolean);
+      const badgeEl = document.getElementById('simDeltaBadge');
+      if (anySim) {
+        badgeEl.textContent = `Projected change: ${delta} pts`;
+        badgeEl.className = 'badge badge-success';
+      } else {
+        badgeEl.textContent = 'No active simulations';
+        badgeEl.className = 'badge badge-primary';
+      }
+
+      // Gauge
+      const arc = document.getElementById('gaugeArc');
+      const circumference = 565.48;
+      arc.style.strokeDashoffset = circumference - (res.compositeScore / 100) * circumference;
+      document.getElementById('scoreNum').textContent = res.compositeScore.toFixed(1);
+
+      const pill = document.getElementById('riskPill');
+      const pillText = document.getElementById('riskPillText');
+      const leadTitle = document.getElementById('leadTitle');
+      const leadDesc = document.getElementById('leadDesc');
+
+      if (res.riskLevel === 2) {
+        arc.style.stroke = 'var(--danger)';
+        pill.className = 'pill pill-danger';
+        pillText.textContent = 'High Risk (Intervention Recommended)';
+        leadTitle.textContent = 'High Burnout Risk Detected (~34 Days Early Warning)';
+        leadDesc.textContent = 'Multiple workload, sleep, or stress factors are significantly elevated above healthy student baselines.';
+      } else if (res.riskLevel === 1) {
+        arc.style.stroke = 'var(--warning)';
+        pill.className = 'pill pill-warning';
+        pillText.textContent = 'Moderate Risk (Early Warning)';
+        leadTitle.textContent = 'Moderate Strain Detected (~24 Days Early Warning)';
+        leadDesc.textContent = 'Early factor departures are present. Small adjustments in sleep, breaks, or backlog can restore balance.';
+      } else {
+        arc.style.stroke = 'var(--success)';
+        pill.className = 'pill pill-success';
+        pillText.textContent = 'Low Risk (Healthy Balance)';
+        leadTitle.textContent = 'Healthy Academic & Wellness Equilibrium';
+        leadDesc.textContent = 'Your study hours, sleep duration, and protective support buffers are well balanced.';
+      }
+
+      // Subscales
+      document.getElementById('lblExh').textContent = `${res.normExhaustion} / 100`;
+      document.getElementById('barExh').style.width = `${res.normExhaustion}%`;
+      document.getElementById('lblCyn').textContent = `${res.normCynicism} / 100`;
+      document.getElementById('barCyn').style.width = `${res.normCynicism}%`;
+      document.getElementById('lblIneff').textContent = `${res.normInefficacy} / 100`;
+      document.getElementById('barIneff').style.width = `${res.normInefficacy}%`;
+      document.getElementById('lblRes').textContent = `${res.normResilience} / 100`;
+      document.getElementById('barRes').style.width = `${res.normResilience}%`;
+
+      // Factor Bars
+      const factors = [
+        { name: 'Nightly Sleep', val: d.sleep, base: HEALTHY_BASELINES.sleep, inverse: true, unit: 'h' },
+        { name: 'Daily Study Hours', val: d.study, base: HEALTHY_BASELINES.study_hours, inverse: false, unit: 'h' },
+        { name: 'Academic Pressure', val: d.pressure, base: HEALTHY_BASELINES.pressure, inverse: false, unit: '/10' },
+        { name: 'Assignment Backlog', val: d.backlog, base: HEALTHY_BASELINES.backlog, inverse: false, unit: '' },
+        { name: 'Social Support', val: d.social, base: HEALTHY_BASELINES.social, inverse: true, unit: '/10' },
+        { name: 'Physical Activity', val: d.exercise, base: HEALTHY_BASELINES.exercise, inverse: true, unit: 'h/w' },
+        { name: 'Screen Time', val: d.screen, base: HEALTHY_BASELINES.screen, inverse: false, unit: 'h' },
+        { name: 'Attendance', val: d.attendance, base: HEALTHY_BASELINES.attendance, inverse: true, unit: '%' }
+      ];
+
+      document.getElementById('factorBars').innerHTML = factors.map(f => {
+        const pct = ((f.val - f.base) / f.base) * 100;
+        const isStrain = f.inverse ? pct < -15 : pct > 25;
+        const color = isStrain ? 'var(--danger)' : 'var(--success)';
+        const width = Math.min(100, Math.max(12, Math.abs(pct)));
+        return `
+          <div class="factor-bar">
+            <div class="factor-bar-header">
+              <span class="factor-bar-name">${f.name} (${f.val}${f.unit} vs ${f.base}${f.unit})</span>
+              <span class="factor-bar-value" style="color: ${color};">${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%</span>
+            </div>
+            <div class="factor-bar-track">
+              <div class="factor-bar-fill" style="width: ${width}%; background: ${color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Radar Chart
+      renderRadar(d);
+
+      // AI Insights
+      const insights = [];
+      if (d.sleep < 6.5) insights.push({ icon: '⚠️', title: 'Sleep Deficit Driving Exhaustion', text: `At ${d.sleep} hrs/night, sleep debt is amplifying emotional exhaustion and lowering cognitive recovery.` });
+      else insights.push({ icon: '✅', title: 'Healthy Sleep Foundation', text: `Your ${d.sleep} hrs/night sleep duration supports strong memory consolidation and emotional resilience.` });
+
+      if (d.backlog >= 3 || d.pressure >= 7) insights.push({ icon: '📌', title: 'Workload & Pressure Hotspots', text: `With ${d.backlog} pending tasks and pressure at ${d.pressure}/10, breaking assignments into 25-minute sprints will help.` });
+      if (d.social >= 7) insights.push({ icon: '🤝', title: 'Strong Social Buffer', text: `Your social support score (${d.social}/10) is actively protecting you against academic disengagement.` });
+      else insights.push({ icon: '💡', title: 'Opportunity: Peer Connection', text: `Increasing study group or mentor check-ins from ${d.social}/10 can measurably reduce burnout risk.` });
+
+      document.getElementById('aiInsightsList').innerHTML = insights.map(i => `
+        <div class="p-16 mb-12 rounded border" style="background: var(--bg-secondary);">
+          <div class="font-bold text-sm mb-4">${i.icon} ${i.title}</div>
+          <p class="text-sm text-secondary">${i.text}</p>
+        </div>
+      `).join('');
+
+      // Recommendations
+      const recs = generateRecommendations(d);
+      document.getElementById('recsContainer').innerHTML = recs.map(r => `
+        <div class="rec-card ${r.urgency}">
+          <div class="rec-tag">${r.icon} ${r.category} • ${r.urgency.toUpperCase()}</div>
+          <div class="rec-title">${r.title}</div>
+          <div class="rec-desc">${r.action}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderRadar(d) {
+      const svg = document.getElementById('radarSvg');
+      svg.innerHTML = '';
+      const cx = 200, cy = 200, radius = 125;
+      const axes = [
+        { name: 'Sleep', cur: d.sleep / 10, base: HEALTHY_BASELINES.sleep / 10 },
+        { name: 'Study Pacing', cur: Math.max(0.1, 1 - Math.abs(d.study - 4.5) / 10), base: 0.9 },
+        { name: 'Attendance', cur: d.attendance / 100, base: HEALTHY_BASELINES.attendance / 100 },
+        { name: 'GPA', cur: d.gpa / 10, base: HEALTHY_BASELINES.gpa / 10 },
+        { name: 'Low Backlog', cur: Math.max(0.1, 1 - d.backlog / 10), base: 0.9 },
+        { name: 'Social', cur: d.social / 10, base: HEALTHY_BASELINES.social / 10 },
+        { name: 'Digital Balance', cur: Math.max(0.1, 1 - d.screen / 10), base: 0.7 },
+        { name: 'Exercise', cur: Math.min(1, d.exercise / 8), base: HEALTHY_BASELINES.exercise / 8 }
+      ];
+      const n = axes.length;
+      const step = (Math.PI * 2) / n;
+
+      for (let r = 0.25; r <= 1; r += 0.25) {
+        const pts = axes.map((_, i) => {
+          const a = i * step - Math.PI / 2;
+          return `${cx + radius * r * Math.cos(a)},${cy + radius * r * Math.sin(a)}`;
+        }).join(' ');
+        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        poly.setAttribute('points', pts);
+        poly.setAttribute('fill', 'none');
+        poly.setAttribute('stroke', 'currentColor');
+        poly.setAttribute('stroke-opacity', '0.12');
+        svg.appendChild(poly);
+      }
+
+      axes.forEach((ax, i) => {
+        const a = i * step - Math.PI / 2;
+        const x = cx + radius * Math.cos(a);
+        const y = cy + radius * Math.sin(a);
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', cx); line.setAttribute('y1', cy);
+        line.setAttribute('x2', x); line.setAttribute('y2', y);
+        line.setAttribute('stroke', 'currentColor');
+        line.setAttribute('stroke-opacity', '0.12');
+        svg.appendChild(line);
+
+        const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        txt.setAttribute('x', cx + (radius + 24) * Math.cos(a));
+        txt.setAttribute('y', cy + (radius + 18) * Math.sin(a));
+        txt.setAttribute('text-anchor', 'middle');
+        txt.setAttribute('dominant-baseline', 'central');
+        txt.setAttribute('fill', 'currentColor');
+        txt.setAttribute('font-size', '11');
+        txt.setAttribute('font-weight', '600');
+        txt.textContent = ax.name;
+        svg.appendChild(txt);
+      });
+
+      const makePoly = (key, fill, stroke, dash) => {
+        const pts = axes.map((ax, i) => {
+          const a = i * step - Math.PI / 2;
+          const r = Math.max(0.1, Math.min(1, ax[key]));
+          return `${cx + radius * r * Math.cos(a)},${cy + radius * r * Math.sin(a)}`;
+        }).join(' ');
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        p.setAttribute('points', pts);
+        p.setAttribute('fill', fill);
+        p.setAttribute('stroke', stroke);
+        p.setAttribute('stroke-width', '2.5');
+        if (dash) p.setAttribute('stroke-dasharray', dash);
+        svg.appendChild(p);
+      };
+
+      makePoly('base', 'rgba(16, 185, 129, 0.15)', '#10B981', '5 4');
+      makePoly('cur', 'rgba(79, 70, 229, 0.25)', '#4F46E5', null);
+    }
+
+    function copyReport() {
+      const d = getEffectiveData();
+      const res = calculateBurnoutScore(d);
+      const txt = `BurnoutIQ Analysis Report\nScore: ${res.compositeScore}/100 (${res.riskLabel})\nStudy: ${d.study}h/day | Sleep: ${d.sleep}h/night | Stress: ${d.pressure}/10 | Backlog: ${d.backlog}`;
+      navigator.clipboard.writeText(txt).then(() => showToast('Report copied to clipboard!', 'success'));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const saved = getAssessmentData();
+      if (saved) {
+        baseData = saved;
+      } else {
+        baseData = {
+          study: HEALTHY_BASELINES.study_hours,
+          attendance: HEALTHY_BASELINES.attendance,
+          gpa: HEALTHY_BASELINES.gpa,
+          exams: HEALTHY_BASELINES.exams,
+          backlog: HEALTHY_BASELINES.backlog,
+          sleep: HEALTHY_BASELINES.sleep,
+          screen: HEALTHY_BASELINES.screen,
+          exercise: HEALTHY_BASELINES.exercise,
+          pressure: HEALTHY_BASELINES.pressure,
+          parental: HEALTHY_BASELINES.parental,
+          financial: HEALTHY_BASELINES.financial,
+          social: HEALTHY_BASELINES.social
+        };
+      }
+      renderResults();
+    });
+  </script>
+</body>
+</html>
